@@ -1,4 +1,3 @@
-## RHODA Operator 1-Step Installation for non-OSD OCP environments
 - Create the CatalogSource, Namespace and Subscription with the command below:
 
 ```
