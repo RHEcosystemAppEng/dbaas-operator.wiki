@@ -1,3 +1,5 @@
+The instruction set below will install the latest production release of RHODA on your OpenShift cluster.
+
 - Create the CatalogSource, Namespace and Subscription with the command below:
 
 ```
