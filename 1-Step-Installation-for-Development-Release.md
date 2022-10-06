@@ -1,6 +1,6 @@
 **PLEASE NOTE** that this instruction set will install the latest images compiled by the engineering team for a work-in-progress release. You may or may not encounter errors when using this version and stability is not guaranteed - if you need a stable version, please use our [latest production release](https://github.com/RHEcosystemAppEng/dbaas-operator/wiki/1-Step-Installation-for-Production-Release) instead.
 
-- Create the CatalogSource, Namespace and Subscription with the command below:
+- Create the CatalogSource, Namespace, Secret and Subscription with the command below - YOU NEED TO PROVIDE OBSERVATORIUM VALUES:
 
 ```
 cat <<EOF | oc apply -f -                                   
@@ -41,11 +41,31 @@ metadata:
   namespace: openshift-dbaas-operator
 spec:
   channel: alpha
+  config:
+    env:
+      - name: ADDON_NAME
+        value: dbaas-operator-stage
+      - name: RHOBS_AUTH_TYPE
+        value: dex
+      - name: RHOBS_API_URL
+        value: >-
+          <YOUR OBSERVATORIUM RECEIVE URL GOES HERE>
   installPlanApproval: Automatic
   name: dbaas-operator
   source: dbaas-operator
   sourceNamespace: openshift-marketplace
   startingCSV: dbaas-operator.v0.3.0
+
+---
+kind: Secret
+apiVersion: v1
+metadata:
+  name: dbaas-operator-stage-prom-remote-write
+  namespace: redhat-dbaas-operator
+data:
+  rhobs-token: >-
+    <BASE64 VALUE OF YOUR OBSERVATORIUM TOKEN GOES HERE>
+type: Opaque
 EOF
 ```
 
