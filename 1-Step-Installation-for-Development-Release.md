@@ -41,31 +41,11 @@ metadata:
   namespace: openshift-dbaas-operator
 spec:
   channel: alpha
-  config:
-    env:
-      - name: ADDON_NAME
-        value: dbaas-operator-stage
-      - name: RHOBS_AUTH_TYPE
-        value: dex
-      - name: RHOBS_API_URL
-        value: >-
-          <YOUR OBSERVATORIUM RECEIVE URL GOES HERE>
   installPlanApproval: Automatic
   name: dbaas-operator
   source: dbaas-operator
   sourceNamespace: openshift-marketplace
   startingCSV: dbaas-operator.v0.3.0
-
----
-kind: Secret
-apiVersion: v1
-metadata:
-  name: dbaas-operator-stage-prom-remote-write
-  namespace: redhat-dbaas-operator
-data:
-  rhobs-token: >-
-    <BASE64 VALUE OF YOUR OBSERVATORIUM TOKEN GOES HERE>
-type: Opaque
 EOF
 ```
 
