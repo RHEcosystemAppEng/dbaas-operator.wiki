@@ -1,9 +1,3 @@
-The instruction set below will install the latest production release of RHODA on your OpenShift cluster.
-
-- Create the CatalogSource, Namespace and Subscription with the command below:
-
-```
-cat <<EOF | oc apply -f -                                   
 apiVersion: operators.coreos.com/v1alpha1
 kind: CatalogSource
 metadata:
@@ -11,7 +5,7 @@ metadata:
   namespace: openshift-marketplace
 spec:
   sourceType: grpc
-  image: quay.io/osd-addons/dbaas-operator-index@sha256:f7bd64974ab6c2d4e055fdd5de7939961db2306e28282350d34c9ddb85bbb50c
+  image: quay.io/osd-addons/dbaas-operator-index@sha256:83649d689a88763cd2c9e22090af4c9d006deed2d2a6f4ed0a9373811734b1b9
   displayName: DBaaS Operator
 
 ---
@@ -45,7 +39,7 @@ spec:
   name: dbaas-operator
   source: dbaas-operator
   sourceNamespace: openshift-marketplace
-  startingCSV: dbaas-operator.v0.2.0
+  startingCSV: dbaas-operator.v0.3.0
 EOF
 ```
 
