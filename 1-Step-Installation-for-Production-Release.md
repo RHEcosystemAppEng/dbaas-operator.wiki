@@ -41,6 +41,5 @@ spec:
   source: dbaas-operator
   sourceNamespace: openshift-marketplace
   startingCSV: dbaas-operator.v0.3.0
-EOF
 ```
 
