@@ -6,7 +6,7 @@ metadata:
   namespace: openshift-marketplace
 spec:
   sourceType: grpc
-  image: quay.io/osd-addons/dbaas-operator-index@sha256:13a0ef3482b39fe866f4f145faa56b716921a568e27c555590ea315cfb2c18c7
+  image: quay.io/osd-addons/dbaas-operator-index@sha256:2788a47fd0ef1ece30898c1e608050ea71036d3329b9772dbb3d1f69313f745c
   displayName: DBaaS Operator
 
 ---
@@ -40,6 +40,6 @@ spec:
   name: dbaas-operator
   source: dbaas-operator
   sourceNamespace: openshift-marketplace
-  startingCSV: dbaas-operator.v0.3.0
+  startingCSV: dbaas-operator.v0.4.0
 ```
 
